@@ -322,8 +322,12 @@ export function TradingBot() {
                 type="number"
                 step={0.1}
                 min={1}
-                value={settings.martingale}
-                onChange={(e) => updateSettings({ martingale: parseFloat(e.target.value) || 2 })}
+                value={settings.martingale || ''}
+                placeholder="2"
+                onChange={(e) => {
+                  const value = e.target.value === '' ? 0 : parseFloat(e.target.value) || 0;
+                  updateSettings({ martingale: value });
+                }}
                 disabled={isRunning && !isPaused}
                 className="h-8 text-xs mt-1"
               />

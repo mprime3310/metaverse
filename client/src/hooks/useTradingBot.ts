@@ -71,7 +71,7 @@ export function useTradingBot(config: UseTradingBotConfig = {}) {
     barrier: 5,
     ticks: 1,
     stake: 0,
-    martingale: 2,
+    martingale: 0,
     takeProfit: 50,
     stopLoss: 100,
     maxConsecutiveLosses: 3,
